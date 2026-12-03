@@ -38,10 +38,16 @@
           <!--begin::Card-->
           <div class="card mb-4">
             <!--begin::Card Header-->
+            @session('success')
+            <div class="alert alert-success" role="alert">
+              {{ $value }}
+            </div>
+            @endsession
+
             <div class="card-header">
               <div class="row g-2 align-items-center">
                 <div class="col-12 col-md-4">
-                  <h3 class="card-title">User Directory</h3>
+                  <h3 class="card-title">Product List</h3>
                 </div>
                 <div class="col-12 col-md-8">
                   <div class="d-flex flex-wrap justify-content-md-end gap-2">
@@ -69,10 +75,10 @@
                     </select>
                     <a href="{{route('products.create')}}"
 
-                      
+
                       class="btn btn-sm btn-primary"
-                     
-                      
+
+
                       <i class="bi bi-person-plus-fill me-1" aria-hidden="true"> </i>
                       New user
                     </a>
@@ -91,7 +97,7 @@
                       <th>Product</th>
                       <th>Price</th>
                       <th>Quantity</th>
-                      
+
                       <th class="text-end">Actions</th>
                     </tr>
                   </thead>
@@ -99,38 +105,41 @@
                     @foreach($products as $pro)
                     <tr>
                       <td>{{$pro['id']}}</td>
-                      <>
+                      
                         <td>
                           {{$pro['name']}}
                         </td>
-                        
-                      
-                      
-                      <td>
-                        <span class="badge text-bg-danger"> {{$pro['price']}} </span>
-                      </td>
-                      <td>
-                        <span class="badge text-bg-success">{{$pro['quantity']}}</span>
-                      </td>
-                      <!-- <td>Mar 12, 2025</td> -->
-                      <td class="text-end">
-                        <div class="btn-group btn-group-sm">
-                          <button
-                            type="button"
-                            class="btn btn-outline-secondary"
-                            aria-label="Edit Alexander Pierce">
-                            <i class="bi bi-pencil" aria-hidden="true"> </i>
-                          </button>
-                          <button
-                            type="button"
-                            class="btn btn-outline-danger"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modal-delete-user"
-                            aria-label="Delete Alexander Pierce">
-                            <i class="bi bi-trash" aria-hidden="true"> </i>
-                          </button>
-                        </div>
-                      </td>
+
+
+
+                        <td>
+                          <span class="badge text-bg-danger"> {{$pro['price']}} </span>
+                        </td>
+                        <td>
+                          <span class="badge text-bg-success">{{$pro['quantity']}}</span>
+                        </td>
+                        <!-- <td>Mar 12, 2025</td> -->
+                        <td class="text-end">
+                          <div class="btn-group btn-group-sm">
+
+                            <form method="post" action="{{route('products.destroy', $pro['id'])}}">
+                              @csrf
+                              @method('delete')
+
+                            <button
+                              type="button"
+                              class="btn btn-outline-secondary"
+                              aria-label="Edit Alexander Pierce">
+                              <i class="bi bi-pencil" aria-hidden="true"> </i>
+                            </button>
+                            <button
+                              type="submit"
+                              class="btn btn-outline-danger">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                            </form>
+                          </div>
+                        </td>
                     </tr>
 
               </div>

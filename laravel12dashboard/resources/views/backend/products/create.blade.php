@@ -40,23 +40,42 @@
                   </div>
                   <div class="card-body">
                     
-                    <form action="{{route('products.store')}}" method="post">
+                    <form action="{{route('products.store')}}" method="post" enctype="multipart/form-data">
                         @csrf
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product name</label>
-                        <input type="text" name="name" class="form-control" id="defaultEmail" required />
+                        <input type="text" name="name" class="form-control" id="defaultEmail" required value="{{old('name')}}" />
+                        @error('name')
+                        <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product details</label>
-                        <textarea name="details" rows="6" class="form-control" id="defaultEmail" required ></textarea>
+                        <textarea name="details" rows="6" class="form-control" id="defaultEmail" required>{{old('details')}}</textarea>
+                        @error('details')
+                        <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Quantity</label>
-                        <input type="number" name="quantity" class="form-control" id="defaultEmail" required />
+                        <input type="number" name="quantity" class="form-control" id="defaultEmail" required value="{{old('quantity')}}" />
+                        @error('quantity')
+                        <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="defaultEmail">Featured photo</label>
+                        <input type="file" name="photo" class="form-control" id="defaultEmail" required value="{{old('quantity')}}" />
+                        @error('photo')
+                        <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Price</label>
-                        <input type="number" name="price" class="form-control" id="defaultEmail" required />
+                        <input type="number" name="price" class="form-control" id="defaultEmail" required value="{{old('price')}}" />
+                        @error('price')
+                        <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
                       </div>
                       <button class="btn btn-success" type="submit">
                         Submit
