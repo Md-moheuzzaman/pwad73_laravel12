@@ -94,6 +94,7 @@
                   <thead>
                     <tr>
                       <th>Id</th>
+                      <th></th>
                       <th>Product</th>
                       <th>Price</th>
                       <th>Quantity</th>
@@ -105,6 +106,7 @@
                     @foreach($products as $pro)
                     <tr>
                       <td>{{$pro['id']}}</td>
+                      <td><a href="{{route('products.show', $pro['id'])}}"><img width="60" src="{{$pro['featured_photo']}}"  alt=""></a></td>
                       
                         <td>
                           {{$pro['name']}}
