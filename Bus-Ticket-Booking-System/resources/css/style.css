@@ -1,0 +1,296 @@
+/* ===== BusGo theme ===== */
+:root {
+  --bg-dark: #111a2e;
+  --bg-darker: #0b1220;
+  --accent: #f59e0b;
+  --accent-hover: #d98906;
+  --text-muted-light: #cbd5e1;
+  --nav-height: 84px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #1e293b;
+  background: #fff;
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* ----- Buttons ----- */
+.btn-busgo {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+}
+.btn-busgo:hover,
+.btn-busgo:focus {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.btn-login {
+  border-radius: 12px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 500;
+}
+
+/* ----- Navbar ----- */
+.busgo-nav {
+  background: var(--bg-dark);
+  height: var(--nav-height);
+  transition: box-shadow 0.3s;
+}
+.busgo-nav.scrolled {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.busgo-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.7rem;
+}
+.busgo-brand:hover {
+  color: #fff;
+}
+.busgo-nav .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.busgo-nav .navbar-toggler-icon {
+  filter: invert(1);
+}
+.busgo-nav .nav-link {
+  color: #fff;
+  font-weight: 500;
+  padding: 1.55rem 1rem;
+  border-bottom: 2px solid transparent;
+}
+.busgo-nav .nav-link.active,
+.busgo-nav .nav-link:hover {
+  color: var(--accent);
+}
+.busgo-nav .nav-link.active {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 991.98px) {
+  .busgo-nav {
+    height: auto;
+    min-height: var(--nav-height);
+  }
+  .busgo-nav .navbar-collapse {
+    padding-bottom: 1rem;
+  }
+  .busgo-nav .nav-link {
+    padding: 0.6rem 0;
+    border-bottom: none;
+  }
+  .nav-actions {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ----- Hero ----- */
+/* Drop a bus photo at src/assets/images/hero.jpg and uncomment the url() line. */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    linear-gradient(rgba(11, 18, 32, 0.65), rgba(11, 18, 32, 0.8)),
+    /* url("../images/hero.jpg") center / cover no-repeat, */
+    radial-gradient(circle at 20% 70%, #3b4a6b 0%, #1a2540 45%, #0b1220 100%);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.hero-title {
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.2;
+  max-width: 1000px;
+  margin: 0 auto 1.5rem;
+}
+.hero-text {
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  color: #f1f5f9;
+  font-size: 1.05rem;
+}
+.hero-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+}
+.hero-link:hover {
+  color: var(--accent);
+}
+
+/* ----- Search form ----- */
+.search-section {
+  margin-top: -70px;
+  position: relative;
+  z-index: 5;
+}
+.search-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18);
+}
+.search-card .form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.search-card .form-control {
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+.search-card .btn-busgo {
+  padding: 0.8rem 1rem;
+}
+.search-message {
+  color: var(--accent-hover);
+  font-weight: 500;
+}
+
+/* ----- Generic sections ----- */
+.section {
+  padding: 5rem 0;
+}
+.section-alt {
+  background: #f8fafc;
+}
+.section-heading {
+  margin-bottom: 3rem;
+}
+.section-heading h2 {
+  font-weight: 700;
+}
+.section-heading p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* ----- Offer cards ----- */
+.offer-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.offer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+}
+.offer-img {
+  height: 180px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.offer-icon {
+  font-size: 3.5rem;
+}
+.offer-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+.offer-card .card-body {
+  padding: 1.4rem;
+}
+.offer-card .card-title {
+  font-weight: 600;
+}
+.offer-card .card-text {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+/* ----- Route cards ----- */
+.route-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.route-card .card-body {
+  padding: 1.6rem;
+}
+.route-type {
+  background: #fff4dc;
+  color: var(--accent-hover);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+.route-rating {
+  font-weight: 600;
+}
+.route-title {
+  font-weight: 700;
+}
+.route-amenities {
+  color: #64748b;
+  margin: 0;
+}
+.route-price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+/* ----- FAQ ----- */
+.faq-accordion {
+  max-width: 800px;
+}
+.faq-accordion .accordion-item {
+  border: none;
+  border-radius: 14px !important;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+.faq-accordion .accordion-button {
+  font-weight: 600;
+  padding: 1.1rem 1.4rem;
+}
+.faq-accordion .accordion-button:not(.collapsed) {
+  background: #fff4dc;
+  color: var(--bg-dark);
+  box-shadow: none;
+}
+.faq-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.25);
+}
+
+/* ----- Footer ----- */
+.busgo-footer {
+  background: var(--bg-darker);
+  color: var(--text-muted-light);
+  padding: 1.6rem 0;
+  font-size: 0.9rem;
+}
