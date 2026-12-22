@@ -7,8 +7,8 @@ function Main() {
   {/* ===== Hero ===== */}
   <section className="hero" id="home">
     <div className="container text-center hero-content">
-      <span className="hero-badge">India's Trusted Travel Platform</span>
-      <h1 className="hero-title">Travel Across India Comfortably &amp; Affordably</h1>
+      <span className="hero-badge"> Trusted Travel Platform</span>
+      <h1 className="hero-title">Travel Across Comfortably &amp; Affordably</h1>
       <p className="hero-text">
         Book bus tickets instantly with secure payments, premium travel
         experience, and exciting discounts.

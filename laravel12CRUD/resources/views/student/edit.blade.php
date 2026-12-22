@@ -17,7 +17,7 @@
                 <p class="description">Enter the details below to edit a student.</p>
             </header>
 
-            <form class="student-form" action="{{ url('students/store') }}" method="post">
+            <form class="student-form" action="{{ url('students/update', $data['id']) }}" method="post">
                 @csrf
                 <div class="form-field">
                     <label for="name">Name</label>
@@ -32,7 +32,7 @@
                 <fieldset class="form-field gender-field">
                     <legend>Gender</legend>
                     <label class="radio-option">
-                        <input type="radio" name="gender" value="female" {{ $data->gender == 'female' ? 'checked' : '' }}>
+                        <input type="radio" name="gender" value="male" {{ $data->gender == 'male' ? 'checked' : '' }}>
                         <span>Male</span>
                     </label>
                     <label class="radio-option">
