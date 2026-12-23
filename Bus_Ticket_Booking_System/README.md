@@ -1,59 +1,131 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GoBus – Online Bus Ticket Booking System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based bus ticket booking platform for travel across Bangladesh, built with Laravel 12, React, Inertia.js and MySQL.
 
-## About Laravel
+> **Status:** in development. The website interface and user accounts are in place; the booking features are planned.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Available now
+- Home page with hero section, trip search form and popular routes
+- Offers, Routes and Contact pages
+- Registration, login, logout and password reset (Laravel Breeze)
+- User dashboard and profile management
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The search, booking and contact forms are interface only for now.
 
-## Learning Laravel
+### Planned
+- Bus, route and trip management
+- Trip search and seat map with a 10-minute seat hold
+- Booking and cancellation
+- bKash, Nagad or SSLCommerz sandbox payment
+- PDF ticket with QR code
+- Coupons, reviews, admin panel and reports
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | React 18, Inertia.js 2 |
+| Styling | Bootstrap, custom CSS, Tailwind CSS |
+| Authentication | Laravel Breeze, Sanctum |
+| Database | MySQL |
+| Build tools | Vite 7, Composer, npm |
 
-## Laravel Sponsors
+## Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- PHP 8.2 or higher
+- Composer
+- Node.js 20.19+ or 22.12+, with npm
+- MySQL 8.0+ or MariaDB
+- Laragon, XAMPP or `php artisan serve`
 
-### Premium Partners
+## Installation
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Open a terminal in the project folder and install the dependencies:
 
-## Contributing
+   ```bash
+   composer install
+   npm install
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. Create the environment file and application key. On Windows Command Prompt, use `copy` instead of `cp`.
 
-## Code of Conduct
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. Create a MySQL database named `gobus`, then set these values in `.env`:
 
-## Security Vulnerabilities
+   ```env
+   APP_NAME=GoBus
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=gobus
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. Create the tables:
 
-## License
+   ```bash
+   php artisan migrate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Start the two servers, each in its own terminal:
+
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
+
+6. Visit <http://127.0.0.1:8000>.
+
+To add a test user (`test@example.com`, password `password`), run `php artisan db:seed`. Use this on your local machine only.
+
+## Pages
+
+| URL | Description | Access |
+| --- | --- | --- |
+| `/` | Home | Public |
+| `/offer` | Offers | Public |
+| `/routes` | Popular routes | Public |
+| `/contact` | Contact form | Public |
+| `/login`, `/register` | Sign in and sign up | Guest |
+| `/dashboard` | User dashboard | Verified user |
+| `/profile` | Profile settings | Logged in |
+
+## Project Structure
+
+```text
+app/                  Controllers, middleware and models
+database/             Migrations, factories and seeders
+public/css/           Bootstrap and custom styles
+resources/js/Pages/   React pages
+resources/js/Layouts/ Page layouts
+routes/               web.php and auth.php
+tests/                Feature and unit tests
+```
+
+## Screenshots
+
+![Home page](docs/screenshots/home.png)
+![Offers](docs/screenshots/offers.png)
+![Popular routes](docs/screenshots/routes.png)
+![Contact page](docs/screenshots/contact.png)
+
+## Testing
+
+```bash
+php artisan test
+```
+
+## Author
+
+**Md. Moheuzzaman** (Trainee ID 1207808)
+Batch PWAD/USSL-M/73/01, IsDB-BISEW
+Course Instructor: Syed Ziaul Habib
+Course Consultant: Md. Moshaidul Islam
