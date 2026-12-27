@@ -51,15 +51,17 @@ export default function Checkout({ cart, shippingMethods }) {
                     {errors.shipping_method_id && <div className="text-danger">{errors.shipping_method_id}
                     </div>}
                     <h2 className="h6 mt-3">Payment</h2>
-                    {[['cod', 'Cash on delivery'], ['online', 'Pay online (card, bKash, Nagad,
-bank)']].map(([value, label]) => (
-                    <label className="d-block mb-1" key={value}>
-                        <input type="radio" name="payment" className="me-2"
-                            checked={data.payment_method === value}
-                            onChange={() => setData('payment_method', value)} />
-                        {label}
-                    </label>
-))}
+                                        {[
+                        ['cod', 'Cash on delivery'],
+                        ['online', 'Pay online (card, bKash, Nagad, bank)'],
+                    ].map(([value, label]) => (
+                        <label className="d-block mb-1" key={value}>
+                            <input type="radio" name="payment" className="me-2"
+                                checked={data.payment_method === value}
+                                onChange={() => setData('payment_method', value)} />
+                            {label}
+                        </label>
+                    ))}
                 </div>
                 <div className="col-md-5">
                     <ul className="list-group mb-3">

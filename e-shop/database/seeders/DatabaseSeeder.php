@@ -21,7 +21,7 @@ User::factory()->create([
 $catalog = [
 'Stationery' => [['Notebook', 120], ['Pen set', 80], ['Geometry box', 220]],
 'Bags' => [['School bag', 1450], ['Laptop bag', 1900]],
-'Home' => [['Water bottle', 350], ['Desk lamp', 890]],
+'Home' => [['Water bottle', 350], ['Desk lamp', 990]],
 ];
 foreach ($catalog as $categoryName => $products) {
 $category = Category::create(['name' => $categoryName]);

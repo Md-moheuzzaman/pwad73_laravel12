@@ -19,4 +19,3 @@ ignored: ['**/storage/framework/views/**'],
 },
 },
 });
-resources
